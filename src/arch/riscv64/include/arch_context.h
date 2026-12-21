@@ -45,7 +45,7 @@ struct arch_context_ {
 
 #define switch_to(prev, next)                                                                      \
     do {                                                                                           \
-        __asm__ volatile("addi sp, sp, -24\n\t" /* 分配栈空间 */                                   \
+        __asm__ volatile("addi sp, sp, -32\n\t" /* 分配栈空间 */                                   \
                          "sd s0, 0(sp)\n\t"     /* 保存帧指针 */                                   \
                          "sd t0, 8(sp)\n\t"     /* 保存临时寄存器 */                               \
                          "sd ra, 16(sp)\n\t"    /* 保存返回地址寄存器 */                           \
@@ -62,7 +62,7 @@ struct arch_context_ {
                          "ld ra, 16(sp)\n\t"    /* 恢复ra */                                       \
                          "ld t0, 8(sp)\n\t"     /* 恢复t0 */                                       \
                          "ld s0, 0(sp)\n\t"     /* 恢复s0 */                                       \
-                         "addi sp, sp, 24\n\t"  /* 恢复栈指针 */                                   \
+                         "addi sp, sp, 32\n\t"  /* 恢复栈指针 */                                   \
                          : "=m"(prev->context.sp), "=m"(prev->context.ra)                          \
                          : "m"(next->context.sp), "m"(next->context.ra), "r"(prev), "r"(next)      \
                          : "memory", "t0", "a0", "a1");                                            \
