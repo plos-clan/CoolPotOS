@@ -88,7 +88,9 @@ save_context:
 
 skip_tp_switch_in:
     mv a0, sp
+    addi sp, sp, -8
     call handle_trap_c
+    addi sp, sp, 8
 
 .globl ret_from_trap_handler
 ret_from_trap_handler:
